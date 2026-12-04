@@ -30,6 +30,8 @@ public final class Main {
         order.setPaymentStrategy(new CreditCardPaymentStrategy("4111 1111 1111 1111"));
         order.setDeliveryStrategy(new DhlDeliveryStrategy());
         order.subscribe(new EmailOrderNotifier(olena, sender));
+        order.subscribe((changedOrder, status) ->
+                System.out.println("Order #" + changedOrder.getId() + ": " + status));
         System.out.println("Order processed: " + order.processOrder() + ", " + order.getTrackingNote());
 
         MailBox box = new MailBox(new MailTemplates(), sender);
